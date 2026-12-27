@@ -65,7 +65,10 @@ enum Wifi {
         }
         func read() {
             connection.receive(minimumIncompleteLength: 1, maximumLength: 256) { data, _, complete, error in
-                if let data = data { reply += String(decoding: data, as: UTF8.self) }
+                if let data = data {
+                    reply += String(decoding: data, as: UTF8.self)
+                    NSLog("probe %@: got %ld bytes", place, data.count)
+                }
                 if reply.contains(">") || reply.count > 512 || complete || error != nil {
                     finish()
                 } else if !over {
@@ -75,14 +78,15 @@ enum Wifi {
         }
         connection.stateUpdateHandler = { state in
             if case .ready = state {
+                NSLog("probe %@: connected", place)
                 connection.send(content: Data("ATI\r".utf8), completion: .contentProcessed({ _ in }))
                 read()
-                queue.asyncAfter(deadline: .now() + 3) { finish() }   // connected: a short wait for the answer
             }
             if case .failed = state { finish() }
         }
         connection.start(queue: queue)
-        // long enough to answer iOS's "local network" question, which the very first search brings up
+        // One deadline for connecting and answering: long enough for iOS's "local network" question, which the
+        // very first search brings up, and for an answer that is slow while the phone is busy.
         queue.asyncAfter(deadline: .now() + 8) { finish() }
     }
 
