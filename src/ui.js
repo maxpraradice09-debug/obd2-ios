@@ -10,7 +10,8 @@
   };
   const store = {
     get(key, fallback) { try { const v = localStorage.getItem('obd.' + key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } },
-    set(key, value) { try { localStorage.setItem('obd.' + key, JSON.stringify(value)); } catch (e) { /* storage off */ } }
+    set(key, value) { try { localStorage.setItem('obd.' + key, JSON.stringify(value)); } catch (e) { /* storage off */ } },
+    remove(key) { try { localStorage.removeItem('obd.' + key); } catch (e) { /* storage off */ } }
   };
 
   const APP_NAME = 'OBD2 Car Scanner', APP_VERSION = '@@APP_VERSION@@';
@@ -18,11 +19,29 @@
   const cfg = Object.assign({}, DEFAULTS, store.get('settings', {}));
   const saveCfg = () => store.set('settings', cfg);
 
+  /* ---------- vehicles (garage) ---------- */
+  const DEFAULT_VEHICLES = [{ id: 'v1', name: 'Revo ปี15', vin: null }, { id: 'v2', name: 'Juke ปี14', vin: null }];
+  function vehiclesList() { return store.get('vehicles', null) || DEFAULT_VEHICLES; }
+  function saveVehicles(list) { store.set('vehicles', list); }
+  const vkey = (base, id) => base + '.' + (id || state.vehicleId);
+  // First run with the garage feature: carry any pre-existing flat history/trip data
+  // over to the first vehicle, so updating the app doesn't lose anyone's data.
+  if (store.get('vehicles', null) == null) {
+    const oldHistory = store.get('history', null), oldTrip = store.get('trip', null);
+    if (oldHistory != null) store.set('history.v1', oldHistory);
+    if (oldTrip != null) store.set('trip.v1', oldTrip);
+    saveVehicles(DEFAULT_VEHICLES);
+  }
+  const startVehicles = vehiclesList();
+  let startVehicleId = store.get('activeVehicle', startVehicles[0].id);
+  if (!startVehicles.some(v => v.id === startVehicleId)) startVehicleId = startVehicles[0].id;
+
   const state = {
     link: null, elm: null, car: null, run: 0, retry: 0, demo: false, method: null, tab: 'dash', tool: null, hud: false, wake: null,
     v: {}, volts: [], lowStreak: 0, quiet: false, status: null, newCodes: false, scan: null, scanLive: false, modules: null,
     liveKeys: [], graph: null, points: [], rec: null, lastRec: null, dialog: null, cvt: null, cvtTemp: null,
-    realTrip: new O.Trip(store.get('trip', null)), accel: new O.Accel()
+    vehicleId: startVehicleId,
+    realTrip: new O.Trip(store.get('trip.' + startVehicleId, null)), accel: new O.Accel()
   };
   state.trip = state.realTrip;
 
@@ -119,6 +138,7 @@
     if (name === 'trip') renderTrip();
     if (name === 'accel') renderAccel();
     if (name === 'battery') renderBattery();
+    if (name === 'power') renderPower();
   }
 
   function refreshPanels() {
@@ -428,6 +448,13 @@
       return;
     }
     state.car = car;
+    // Read the VIN in the background so it doesn't delay the dashboard; bind it to a
+    // saved vehicle (or save it against the active one) whenever it comes back.
+    elm.exclusive(send => send('0902', 8000)).then(raw => {
+      if (state.elm !== elm) return;
+      const vin = O.parseVin(raw);
+      if (vin) bindVin(vin);
+    }).catch(() => {});
     status(state.demo ? 'โหมดจำลอง' : 'ต่อรถแล้ว', state.demo ? 'demo' : 'on');
     buildCards();
     buildLiveList();
@@ -593,7 +620,8 @@
       if (state.tool === 'accel') { state.accel.add(t, value); renderAccel(); }
       if (state.tool === 'trip') renderTrip();
     }
-    if (key === '0C') { showRpm(value); if (value != null) state.trip.rpm(value); }
+    if (key === '0C') { showRpm(value); if (value != null) state.trip.rpm(value); if (state.tool === 'power') renderPower(); }
+    if (key === '10' && state.tool === 'power') renderPower();
     if (key === '05') $('hudTemp').textContent = value == null ? '--' : String(Math.round(value));
     if (key === '5E') state.trip.fuel(t, value);
     if (key === '10' && fuelSource() === '10') state.trip.fuel(t, value == null ? null : O.litersPerHour(value));
@@ -629,6 +657,8 @@
     } else if (view === 'battery') {
       keys.push('volt');
       if (n % 3 === 0) want('0C');
+    } else if (view === 'power') {
+      want('0C'); want('10');
     }
     if (view === 'live' || state.rec) {
       const list = state.liveKeys;
@@ -767,24 +797,40 @@
   const allCodes = s => [...new Set([...s.stored, ...s.pending, ...(s.permanent || [])])];
   const pidText = (pid, v) => v.toFixed(O.PIDS[pid].d) + ' ' + O.PIDS[pid].unit;
 
+  // Fault codes grouped into confirmed / pending / permanent-only sections (same
+  // wording as buildReport's text report) instead of one merged list. A code that's
+  // both stored and permanent shows once, under "confirmed", with an extra badge.
+  function renderCodeGroups(container, stored, pending, permanent, db, infoFor) {
+    container.textContent = '';
+    const permSet = new Set(permanent || []);
+    const pendingOnly = pending.filter(c => !stored.includes(c));
+    const permOnly = (permanent || []).filter(c => !stored.includes(c) && !pendingOnly.includes(c));
+    const groups = [
+      ['โค้ดยืนยันแล้ว', stored, c => (permSet.has(c) ? [['ยืนยันแล้ว', 'bad'], ['ถาวร', '']] : [['ยืนยันแล้ว', 'bad']])],
+      ['โค้ดรอยืนยัน', pendingOnly, c => (permSet.has(c) ? [['รอยืนยัน', 'warn'], ['ถาวร', '']] : [['รอยืนยัน', 'warn']])],
+      ['โค้ดถาวร', permOnly, () => [['ถาวร', '']]]
+    ];
+    for (const [title, codes, badgesFor] of groups) {
+      if (!codes.length) continue;
+      const head = h('div', 'block-title', title + ' · ' + codes.length);
+      head.style.marginTop = '14px';
+      container.append(head);
+      for (const code of codes) container.append(codeCard(code, badgesFor(code), db, '', infoFor ? infoFor(code, db) : undefined));
+    }
+  }
+
   function renderScan(scan, db, past) {
     const codes = allCodes(scan), mil = $('mil');
     const lit = !!(scan.status && scan.status.mil);
     mil.classList.toggle('on', lit);
     mil.classList.toggle('ok', !lit && !codes.length);
     $('milText').textContent = !scan.status ? 'ผลการสแกน' : lit ? 'ไฟเครื่องยนต์: ติด' : 'ไฟเครื่องยนต์: ดับ';
+    const mine = activeVehicle();
     $('milSub').textContent = (codes.length ? 'พบโค้ด ' + codes.length + ' ตัว' : 'ไม่พบโค้ดเสียของเครื่องยนต์')
-      + (past ? ' · ประวัติ ' + new Date(scan.time).toLocaleString('th-TH') : scan.vin ? ' · ' + scan.vin : '');
+      + (past ? ' · ประวัติ ' + new Date(scan.time).toLocaleString('th-TH') : scan.vin ? ' · ' + scan.vin : '')
+      + (!past && mine ? ' · ' + mine.name : '');
 
-    const list = $('codeList');
-    list.textContent = '';
-    for (const code of codes) {
-      const badges = [];
-      if (scan.stored.includes(code)) badges.push(['ยืนยันแล้ว', 'bad']);
-      if (scan.pending.includes(code)) badges.push(['รอยืนยัน', 'warn']);
-      if ((scan.permanent || []).includes(code)) badges.push(['ถาวร', '']);
-      list.append(codeCard(code, badges, db));
-    }
+    renderCodeGroups($('codeList'), scan.stored, scan.pending, scan.permanent, db);
 
     const extra = $('scanExtra');
     extra.textContent = '';
@@ -834,6 +880,7 @@
       state.status = null;
       noteStatus(scan.status);
       message('codeMsg', '');
+      if (scan.vin) bindVin(scan.vin);
       if (!state.demo) saveHistory(scan);
       return true;
     } catch (e) {
@@ -1069,13 +1116,7 @@
     tag.textContent = all.length ? all.length + ' โค้ด' : codes.read ? 'ไม่มีโค้ด' : 'อ่านไม่ได้';
     tag.className = 'badge ' + (all.length ? 'bad' : codes.read ? 'ok' : '');
     message('cvtCodesHint', codes.read || all.length ? '' : 'กล่องเกียร์ไม่ตอบคำสั่งอ่านโค้ด ไม่ได้แปลว่าไม่มีโค้ด');
-    $('cvtCodes').replaceChildren(...all.map(code => {
-      const badges = [];
-      if (codes.stored.includes(code)) badges.push(['ยืนยันแล้ว', 'bad']);
-      if (codes.pending.includes(code)) badges.push(['รอยืนยัน', 'warn']);
-      if (codes.permanent.includes(code)) badges.push(['ถาวร', '']);
-      return codeCard(code, badges, db, '', O.tcmInfo(code, db));
-    }));
+    renderCodeGroups($('cvtCodes'), codes.stored, codes.pending, codes.permanent, db, c => O.tcmInfo(c, db));
     renderCvtLive(report, report);
   }
 
@@ -1179,14 +1220,14 @@
   }
 
   function saveHistory(scan) {
-    const list = store.get('history', []);
+    const list = store.get(vkey('history'), []);
     list.unshift(scan);
-    store.set('history', list.slice(0, 30));
+    store.set(vkey('history'), list.slice(0, 30));
     renderHistory();
   }
 
   function renderHistory() {
-    const box = $('history'), list = store.get('history', []);
+    const box = $('history'), list = store.get(vkey('history'), []);
     box.textContent = '';
     if (!list.length) { box.append(h('div', 'msg', 'ยังไม่มีประวัติ (โหมดจำลองไม่บันทึก)')); return; }
     for (const scan of list) {
@@ -1198,11 +1239,108 @@
     const wipe = h('button', 'link', 'ลบประวัติทั้งหมด');
     wipe.id = 'btnWipe';
     wipe.onclick = async () => {
-      if (!(await ask('ลบประวัติทั้งหมด?', 'ลบเฉพาะประวัติในเครื่องนี้ ไม่เกี่ยวกับโค้ดในรถ', 'ลบ', true))) return;
-      store.set('history', []);
+      if (!(await ask('ลบประวัติทั้งหมด?', 'ลบเฉพาะประวัติของคันที่ใช้อยู่ ในเครื่องนี้ ไม่เกี่ยวกับโค้ดในรถ', 'ลบ', true))) return;
+      store.set(vkey('history'), []);
       renderHistory();
     };
     box.append(wipe);
+  }
+
+  /* ---------- vehicles (garage) UI ---------- */
+  function activeVehicle() { return vehiclesList().find(v => v.id === state.vehicleId) || null; }
+
+  function renderHeaderVehicle() {
+    const list = vehiclesList(), mine = activeVehicle();
+    $('hdrVehicle').hidden = list.length <= 1;
+    $('hdrVehicle').textContent = mine ? mine.name : '';
+  }
+
+  function switchVehicle(id) {
+    const list = vehiclesList();
+    if (id === state.vehicleId || !list.some(v => v.id === id)) return;
+    state.vehicleId = id;
+    store.set('activeVehicle', id);
+    state.realTrip = new O.Trip(store.get(vkey('trip'), null));
+    if (!state.demo) state.trip = state.realTrip;
+    log('สลับไปใช้รถ "' + list.find(v => v.id === id).name + '"');
+    renderGarage();
+    renderHeaderVehicle();
+    renderHistory();
+    if (state.tool === 'trip') renderTrip();
+  }
+
+  // Match an auto-read VIN to a saved vehicle: switch to it if it's a different one
+  // we already know, or save the VIN against the active vehicle if it has none yet.
+  function bindVin(vin) {
+    if (!vin) return;
+    const list = vehiclesList(), match = list.find(v => v.vin === vin);
+    if (match) {
+      if (match.id !== state.vehicleId) switchVehicle(match.id);
+      return;
+    }
+    const mine = list.find(v => v.id === state.vehicleId);
+    if (mine && !mine.vin) {
+      mine.vin = vin;
+      saveVehicles(list);
+      log('บันทึก VIN ' + vin + ' ให้รถ "' + mine.name + '"');
+      renderGarage();
+    }
+  }
+
+  function addVehicle(name) {
+    const list = vehiclesList();
+    const id = 'v' + (Date.now().toString(36)) + Math.floor(Math.random() * 1000);
+    list.push({ id, name, vin: null });
+    saveVehicles(list);
+    switchVehicle(id);
+  }
+
+  function renameVehicle(id, name) {
+    const list = vehiclesList(), v = list.find(x => x.id === id);
+    if (!v || !name || name === v.name) return;
+    v.name = name;
+    saveVehicles(list);
+    renderHeaderVehicle();
+  }
+
+  async function removeVehicle(id) {
+    const list = vehiclesList();
+    if (list.length <= 1) return;
+    const left = list.filter(v => v.id !== id);
+    saveVehicles(left);
+    store.remove(vkey('history', id));
+    store.remove(vkey('trip', id));
+    if (state.vehicleId === id) switchVehicle(left[0].id);
+    else renderGarage();
+  }
+
+  function renderGarage() {
+    const list = vehiclesList(), box = $('garage');
+    box.textContent = '';
+    list.forEach(v => {
+      const nameField = h('label', 'field stack');
+      const nameInput = h('input');
+      nameInput.type = 'text'; nameInput.value = v.name; nameInput.autocomplete = 'off'; nameInput.setAttribute('aria-label', 'ชื่อรถ');
+      nameInput.onchange = () => { renameVehicle(v.id, nameInput.value.trim()); renderGarage(); };
+      nameField.append(h('span', '', 'ชื่อรถ'), nameInput);
+
+      const infoField = h('div', 'field');
+      infoField.append(h('span', 'lab', v.vin ? 'VIN ' + v.vin : 'ยังไม่ทราบ VIN (ต่อรถคันนี้ครั้งแรก แอพจะจำให้เอง)'));
+      const row = h('div', 'btnrow');
+      const sel = h('button', 'btn small', v.id === state.vehicleId ? 'ใช้อยู่' : 'ใช้คันนี้');
+      sel.disabled = v.id === state.vehicleId;
+      sel.onclick = () => switchVehicle(v.id);
+      row.append(sel);
+      if (list.length > 1) {
+        const del = h('button', 'btn small', 'ลบ');
+        del.onclick = async () => {
+          if (await ask('ลบ "' + v.name + '"?', 'ประวัติโค้ดและทริปของคันนี้ในเครื่องนี้จะหายไปด้วย (ไม่เกี่ยวกับโค้ดในรถ)', 'ลบ', true)) removeVehicle(v.id);
+        };
+        row.append(del);
+      }
+      infoField.append(row);
+      box.append(nameField, infoField);
+    });
   }
 
   /* ---------- live list, graph, recording ---------- */
@@ -1334,7 +1472,7 @@
     const s = Math.floor(secs), m = Math.floor(s / 60) % 60;
     return Math.floor(s / 3600) + ':' + String(m).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
   };
-  const saveTrip = () => { if (!state.demo) store.set('trip', state.trip); };
+  const saveTrip = () => { if (!state.demo) store.set(vkey('trip'), state.trip); };
 
   function renderTrip() {
     const t = state.trip, fuel = t.hasFuel;
@@ -1375,6 +1513,39 @@
     ['clearMin', 'เวลาหลังลบโค้ด', 'นาที'], ['warmups', 'รอบอุ่นเครื่องหลังลบโค้ด', 'ครั้ง'], ['runSec', 'เครื่องติดมาแล้ว', 'วินาที'],
     ['protocol', 'โปรโตคอล'], ['adapter', 'รุ่นกล่อง']];
   const FUEL_TYPES = { 1: 'เบนซิน', 3: 'เอทานอล', 4: 'ดีเซล', 5: 'LPG', 6: 'CNG', 8: 'ไฟฟ้า' };
+
+  // Diesel engines don't hold a fixed air:fuel ratio the way petrol engines do, so the
+  // airflow-based estimate below isn't meaningful for them - show raw readings instead.
+  function dieselLikely() {
+    if (cfg.fuel === 'diesel') return true;
+    if (cfg.fuel === 'petrol') return false;
+    return !!(state.car && state.car.fuelType === 4);
+  }
+  function renderPower() {
+    const rpm = state.v['0C'], maf = state.v['10'];
+    if (!state.elm || !state.car) {
+      $('pwStats').replaceChildren(stat('แรงม้าประมาณ', '--', 'HP'), stat('แรงบิดประมาณ', '--', 'Nm'));
+      $('pwMsg').textContent = 'ต่อกล่องและต่อรถก่อน';
+      $('pwMsg').className = 'verdict';
+      return;
+    }
+    if (!state.car.supported.has('10')) {
+      $('pwStats').replaceChildren(stat('แรงม้าประมาณ', '--', 'HP'), stat('แรงบิดประมาณ', '--', 'Nm'));
+      $('pwMsg').textContent = 'รถคันนี้ไม่ส่งค่าอากาศเข้า (MAF) ประมาณแรงม้า/แรงบิดไม่ได้';
+      $('pwMsg').className = 'verdict warn';
+      return;
+    }
+    if (dieselLikely()) {
+      $('pwStats').replaceChildren(stat('รอบเครื่อง', rpm == null ? '--' : rpm.toFixed(0), 'rpm'), stat('อากาศเข้า (MAF)', maf == null ? '--' : maf.toFixed(1), 'g/s'));
+      $('pwMsg').textContent = 'เครื่องยนต์ดีเซล (' + (FUEL_TYPES[4] || 'ดีเซล') + ') ไม่คำนวณแรงม้า/แรงบิดให้ เพราะดีเซลไม่ใช้สัดส่วนอากาศ:น้ำมันคงที่แบบเบนซิน ตัวเลขจะคลาดเคลื่อนเกินจะเชื่อถือได้ · แสดงค่าดิบไว้แทน';
+      $('pwMsg').className = 'verdict warn';
+      return;
+    }
+    const est = O.estimatePower(maf, rpm);
+    $('pwStats').replaceChildren(stat('แรงม้าประมาณ', est ? est.hp.toFixed(0) : '--', 'HP'), stat('แรงบิดประมาณ', est ? est.torque.toFixed(0) : '--', 'Nm'));
+    $('pwMsg').textContent = !est ? 'ติดเครื่องแล้วกดคันเร่งลองดู' : 'ค่าประมาณขณะนี้ · เทียบแนวโน้มกับตัวเองเท่านั้น';
+    $('pwMsg').className = 'verdict';
+  }
 
   async function readInfo() {
     const elm = state.elm, car = state.car;
@@ -1539,10 +1710,16 @@
     b.onclick = () => { if (b.dataset.tool === 'accel') state.accel.reset(); showTool(b.dataset.tool); };
   });
   document.querySelectorAll('.back').forEach(b => { b.onclick = () => showTool(null); });
+  $('vAddGo').onclick = () => {
+    const name = $('vAddName').value.trim();
+    if (!name) return;
+    $('vAddName').value = '';
+    addVehicle(name);
+  };
   $('btnTripReset').onclick = async () => {
     if (!(await ask('เริ่มนับทริปใหม่?', 'ระยะทาง เวลา และน้ำมันของทริปนี้จะกลับเป็นศูนย์', 'เริ่มใหม่', false))) return;
     state.trip = new O.Trip();
-    if (!state.demo) { state.realTrip = state.trip; store.set('trip', state.trip); }
+    if (!state.demo) { state.realTrip = state.trip; store.set(vkey('trip'), state.trip); }
     renderTrip();
   };
   $('btnAccelReset').onclick = () => { state.accel.reset(); renderAccel(); };
@@ -1591,6 +1768,8 @@
   setupConnectScreen();
   if (framed) $('btnCsv').textContent = 'คัดลอก CSV';
   bindSettings();
+  renderGarage();
+  renderHeaderVehicle();
   applyDash();
   applyTheme();
   refreshPanels();

@@ -148,7 +148,9 @@ canvas{display:block;width:100%;margin:6px 0 2px}
 .field:first-child{border-top:0}
 .field input[type=number]{width:96px;text-align:right;padding:6px 10px;flex:none}
 .field input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent);flex:none}
+.field input[type=text]{flex:1;min-width:0;font-size:16px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .field .seg{flex:0 1 230px}
+.btnrow{display:flex;gap:8px;flex:none}
 pre{margin-top:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;max-height:50vh;overflow:auto;user-select:text;-webkit-user-select:text}
 details .btn{margin-top:8px}
 

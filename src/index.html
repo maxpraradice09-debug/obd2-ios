@@ -20,6 +20,7 @@
 <header class="top">
   <span class="mark" aria-hidden="true"></span>
   <div class="brand"><b>OBD2</b> <span>Car Scanner</span></div>
+  <span class="badge" id="hdrVehicle" hidden></span>
   <div class="status" id="status" data-state="off"><i></i><span id="statusText">ยังไม่ได้ต่อ</span></div>
   <button class="btn small" id="btnOff" hidden>ตัดการต่อ</button>
 </header>
@@ -183,6 +184,7 @@
     <button class="tile" data-tool="trip"><b>ทริป</b><span>ระยะทาง เวลา ค่าน้ำมัน</span></button>
     <button class="tile" data-tool="accel"><b>จับเวลา 0–100</b><span>วัดอัตราเร่ง</span></button>
     <button class="tile" data-tool="battery"><b>แบต / ไดชาร์จ</b><span>เช็คไฟรถ</span></button>
+    <button class="tile" data-tool="power"><b>แรงม้า / แรงบิด</b><span>ประมาณจากรอบ+อากาศเข้า</span></button>
     <button class="tile" data-tool="info"><b>ข้อมูลรถ</b><span>VIN กล่อง ECU เลขไมล์</span></button>
     <button class="tile" id="btnHud"><b>HUD</b><span>สะท้อนบนกระจกหน้า</span></button>
     <button class="tile" id="btnFull"><b>เต็มจอ</b><span>วางเป็นจอติดรถ</span></button>
@@ -216,6 +218,13 @@
     <p class="hint">วิธีเช็ค: 1) ดับเครื่องทิ้งไว้สักพัก บิด ON แล้วอ่านค่าแบต 2) สตาร์ทแล้วอ่านค่าไดชาร์จ · รถที่มีระบบชาร์จอัจฉริยะ ค่าตอนเครื่องติดจะขึ้นลงได้</p>
   </div>
 
+  <div class="tool" id="t-power" hidden>
+    <button class="back">‹ เครื่องมือ</button>
+    <div class="grid stats" id="pwStats"></div>
+    <div class="verdict" id="pwMsg"></div>
+    <p class="hint">ประมาณจากรอบเครื่อง (RPM) และอากาศเข้า (MAF) สมมติเป็นเครื่องเบนซินเผาไหม้สมบูรณ์ตามทฤษฎี ไม่ใช่ค่าจากไดโนจริง คลาดเคลื่อนได้มาก ใช้ดูแนวโน้มเทียบกับตัวเองเท่านั้น ห้ามใช้ตัดสินใจเรื่องจูนเครื่องหรือซ่อม</p>
+  </div>
+
   <div class="tool" id="t-info" hidden>
     <button class="back">‹ เครื่องมือ</button>
     <button class="btn primary big" id="btnInfo">อ่านข้อมูลรถ</button>
@@ -225,6 +234,14 @@
 </section>
 
 <section id="s-settings" hidden>
+  <h2>รถของฉัน</h2>
+  <div class="panel" id="garage"></div>
+  <div class="manual">
+    <input type="text" id="vAddName" placeholder="ชื่อรถคันใหม่ เช่น Honda City ปี20" autocomplete="off">
+    <button class="btn" id="vAddGo">+ เพิ่มรถ</button>
+  </div>
+  <p class="hint">ประวัติโค้ดและทริปแยกเก็บต่อคัน · ต่อรถคันไหนครั้งแรก แอพจะจำเลขตัวถัง (VIN) ไว้ให้ แล้วสลับคันให้เองเมื่อ VIN ตรงกัน</p>
+
   <h2>หน้าตา</h2>
   <div class="panel">
     <div class="field stack"><span>แบบหน้าปัด</span><div class="seg" data-set="dash"><button data-v="digital">ตัวเลข</button><button data-v="classic">เข็มไมล์</button><button data-v="sport">สปอร์ต</button><button data-v="ring">โมเดิร์น</button></div></div>

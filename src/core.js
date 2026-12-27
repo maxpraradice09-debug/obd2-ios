@@ -574,6 +574,20 @@
   // Fuel flow from the air-flow sensor; only meaningful for petrol engines, which run near a fixed mixture.
   const litersPerHour = maf => maf * 3600 / (14.1 * 745);
 
+  // Rough HP/torque estimate from airflow + engine speed. Uses the same petrol-only
+  // air:fuel assumption as litersPerHour above (diesels don't hold a fixed ratio, so
+  // this isn't meaningful for them - the caller should check fuel type first). This is
+  // a trend indicator for comparing against yourself, not a dyno-accurate number.
+  const BSFC_LB_PER_HP_HR = 0.45; // typical naturally-aspirated petrol engine, brake-specific fuel consumption
+  function estimatePower(maf, rpm) {
+    if (maf == null || rpm == null || rpm < 300) return null;
+    const fuelGPerHr = (maf / 14.1) * 3600;   // same air:fuel ratio assumption as litersPerHour
+    const fuelLbPerHr = fuelGPerHr / 453.592;
+    const hp = fuelLbPerHr / BSFC_LB_PER_HP_HR;
+    const torque = hp * 7121 / rpm;           // Nm; from hp = torque(Nm) * rpm / 7121
+    return { hp, torque };
+  }
+
   function toCsv(header, rows) {
     const q = s => (/[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s);
     return '\ufeff' + [header, ...rows].map(r => r.map(x => q(x == null ? '' : String(x))).join(',')).join('\r\n');
@@ -586,6 +600,6 @@
     ERR_RE, sleep, toLines, toMessages, PIDS, decodePid, decodeFrame, supportedFrom, decodeDtc, parseDtcs, parseStatus,
     parseReadiness, parseVin, parseText, parseCvn, parseUds, parseVolt, Elm, initAdapter, connectVehicle, readPid,
     scanEngine, readInfo, scanModules, MODULES, openBle, openSerial, Trip, Accel, assessBattery, findAlerts, litersPerHour, toCsv,
-    BASE_SETTINGS, versionCode
+    estimatePower, BASE_SETTINGS, versionCode
   };
 })(typeof window !== 'undefined' ? window : globalThis);
