@@ -137,7 +137,7 @@ extension WebViewController: WKScriptMessageHandler {
         #endif
         for place in places {
             left += 1
-            Wifi.probe(place, timeout: 2.5) { [weak self] said in
+            Wifi.probe(place) { [weak self] said in
                 if let said = said { self?.found(run, name: "กล่อง WiFi (\(said))", address: "wifi:" + place, kind: "wifi") }
                 finished()
             }

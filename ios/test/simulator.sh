@@ -44,13 +44,13 @@ play() {   # $1 = number of the run
     echo "run $1: the app wrote no report"
   fi
   xcrun simctl terminate "$DEVICE" $ID || true
+  xcrun simctl spawn "$DEVICE" log show --last 3m --style compact --predicate 'process == "OBD2CarScanner"' 2>/dev/null \
+    | grep -v "com.apple.WebKit" | tail -n 250 > "out/app-$1.log" || true
   sleep 2
 }
 play 1
 play 2
 
-xcrun simctl spawn "$DEVICE" log show --last 6m --style compact --predicate 'process == "OBD2CarScanner"' 2>/dev/null \
-  | tail -n 300 > out/app.log || true
 cp ~/Library/Logs/DiagnosticReports/OBD2CarScanner* out/ 2>/dev/null || true
 
 python3 - <<'EOF'

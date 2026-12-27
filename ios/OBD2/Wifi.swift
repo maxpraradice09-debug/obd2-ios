@@ -44,12 +44,14 @@ enum Wifi {
     }
 
     /// Asks whatever listens there to identify itself, then hangs up (many adapters take one caller only).
-    /// Answers with what it said, such as "ELM327 v1.5", or nil if nothing there talks like an adapter.
-    static func probe(_ place: String, timeout: TimeInterval, done: @escaping (String?) -> Void) {
+    /// Answers on the main queue with what it said, such as "ELM327 v1.5", or nil if nothing there talks like an adapter.
+    static func probe(_ place: String, done: @escaping (String?) -> Void) {
         guard let connection = connection(to: place) else {
             done(nil)
             return
         }
+        // off the main queue: a busy screen (a first launch) must not make a quick adapter look silent
+        let queue = DispatchQueue(label: "wifi.probe")
         var reply = ""
         var over = false
         func finish() {
@@ -57,7 +59,9 @@ enum Wifi {
             over = true
             connection.stateUpdateHandler = nil
             connection.cancel()
-            done(name(in: reply))
+            let said = name(in: reply)
+            NSLog("probe %@: %@", place, said ?? "no adapter")
+            DispatchQueue.main.async { done(said) }
         }
         func read() {
             connection.receive(minimumIncompleteLength: 1, maximumLength: 256) { data, _, complete, error in
@@ -73,11 +77,13 @@ enum Wifi {
             if case .ready = state {
                 connection.send(content: Data("ATI\r".utf8), completion: .contentProcessed({ _ in }))
                 read()
+                queue.asyncAfter(deadline: .now() + 3) { finish() }   // connected: a short wait for the answer
             }
             if case .failed = state { finish() }
         }
-        connection.start(queue: .main)
-        DispatchQueue.main.asyncAfter(deadline: .now() + timeout) { finish() }
+        connection.start(queue: queue)
+        // long enough to answer iOS's "local network" question, which the very first search brings up
+        queue.asyncAfter(deadline: .now() + 8) { finish() }
     }
 
     /// "ATI\r\rELM327 v1.5\r\r>" gives "ELM327 v1.5".
