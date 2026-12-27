@@ -1,0 +1,31 @@
+{
+ "steps": [
+  {
+   "name": "search finds the pretend WiFi adapter",
+   "ok": true,
+   "seen": "กล่อง WiFi (ELM327 DEMO)WiFi 127.0.0.1:35000เชื่อมต่อ"
+  },
+  {
+   "name": "search ends",
+   "ok": true,
+   "seen": "แตะกล่องที่ต้องการเชื่อมต่อ"
+  },
+  {
+   "name": "connects and reads the car",
+   "ok": true,
+   "seen": "ต่อรถแล้ว rpm=2400"
+  },
+  {
+   "name": "reads fault codes",
+   "ok": true,
+   "seen": "โค้ดยืนยันแล้ว · 2P0299ยืนยันแล้วเทอร์โบบูสต์ต่ำกว่าที่ควรTurbocharger/Supercharger A Underboost Conditionเชื้อเพลิง / อากาศควรตรวจเร็วๆ นี้สาเหตุที่พบบ่อยท่ออินเตอร์หลุดหรือรั่วเวสต์เกตหรือครีบเทอร์โ"
+  },
+  {
+   "name": "keeps the adapter",
+   "ok": true,
+   "seen": "wifi:127.0.0.1:35000"
+  }
+ ],
+ "ua": "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148",
+ "opensCodeDatabase": true
+}

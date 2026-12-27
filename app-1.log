@@ -1,0 +1,250 @@
+)
+2026-12-27 23:45:17.340 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:HardwareKeyboard] -[UIApplication GSKeyboardForHWLayout:senderID:forceRebuild:createIfNeeded:], New hardware layout is created with US layout and 0 standardType.
+2026-12-27 23:45:17.341 Df OBD2CarScanner[6700:64e5] [com.apple.BackBoard:Keyboard] currently observing: YES
+2026-12-27 23:45:17.342 Df OBD2CarScanner[6700:64e5] [com.apple.BackBoard:Keyboard] connected: (
+    "<BKSHIDKeyboardDevice: 0x133c8caa0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-27 23:45:17.342 Df OBD2CarScanner[6700:64e5] [com.apple.BackBoard:Keyboard] currently observing: NO
+2026-12-27 23:45:17.342 Df OBD2CarScanner[6700:64e5] [com.apple.BackBoard:Keyboard] disconnected: (
+    "<BKSHIDKeyboardDevice: 0x133c8caa0> {\134n    senderID: 0xACEFADE00000003;\134n    transport: <nil>;\134n    language: <nil>;\134n    layout: US;\134n    countryCode: 0;\134n    standardType: 4294967295;\134n    subinterfaceID: 0;\134n    capsLockKeyHasLanguageSwitchLabel: NO;\134n    globeKeyLabelHasGlobeSymbol: NO;\134n}"
+)
+2026-12-27 23:45:17.346 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.heajaab.obd2scanner-default  persistentID: B3738D3C-8724-4D68-B7D3-69D2BF5C9ABA
+2026-12-27 23:45:17.346 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 2080
+2026-12-27 23:45:17.346 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-27 23:45:17.347 Df OBD2CarScanner[6700:64e5] (ExternalAccessory) [#ExternalAccessory] -[EAAccessoryManager _applicationWillEnterForeground:]: NSConcreteNotification 0x133c8caa0 {name = UIApplicationWillEnterForegroundNotification; object = <UIApplication: 0x103a854b0>}
+2026-12-27 23:45:17.348 A  OBD2CarScanner[6700:64e5] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-27 23:45:17.353 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-27 23:45:17.354 Df OBD2CarScanner[6700:64e5] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-27 23:45:17.357 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x103a81160> (B3738D3C-8724-4D68-B7D3-69D2BF5C9ABA)
+2026-12-27 23:45:17.358 Df OBD2CarScanner[6700:6507] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-27 23:45:17.358 Df OBD2CarScanner[6700:6507] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x10405c800>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 475 (elapsed = 1), _expireHandler: (null)
+2026-12-27 23:45:17.358 Df OBD2CarScanner[6700:6507] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x103a83360> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x10405c800>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 475 (elapsed = 1))
+2026-12-27 23:45:17.359 Df OBD2CarScanner[6700:6507] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x103a83360> for task identifier: 1
+2026-12-27 23:45:17.397 Df OBD2CarScanner[6700:64e5] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [AFB8C9C4-ED42-496A-90B6-F8C05C500DB6] (reporting strategy default)>
+2026-12-27 23:45:17.397 Df OBD2CarScanner[6700:64e5] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [B2A49834-8F3C-4BF0-9798-A6E065BA0CBD] (reporting strategy default)>
+2026-12-27 23:45:17.397 Df OBD2CarScanner[6700:64e5] [com.apple.network:activity] Set activity <nw_activity 50:1 [AFB8C9C4-ED42-496A-90B6-F8C05C500DB6] (reporting strategy default)> as the global parent
+2026-12-27 23:45:17.397 Df OBD2CarScanner[6700:64e5] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-27 23:45:17.418 Df OBD2CarScanner[6700:64e5] [com.apple.gamecontroller:Session] Creating the shared game controller session...
+2026-12-27 23:45:17.452 Df OBD2CarScanner[6700:64e5] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x1042120a0; process scope; status: target> was:none
+2026-12-27 23:45:17.452 A  OBD2CarScanner[6700:64e5] (GameController) [GCDeviceSession] Activate
+2026-12-27 23:45:17.453 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:EventDeferring] [0x104255030] Scene target of event deferring environments did update: scene: 0x103a81160; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-27 23:45:17.453 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x103a81160; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Acom.heajaab.obd2scanner-default
+2026-12-27 23:45:17.453 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-27 23:45:17.454 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.heajaab.obd2scanner-default  persistentID: B3738D3C-8724-4D68-B7D3-69D2BF5C9ABA
+2026-12-27 23:45:17.454 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x103a81160> (B3738D3C-8724-4D68-B7D3-69D2BF5C9ABA)
+2026-12-27 23:45:17.457 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x103a81160> (B3738D3C-8724-4D68-B7D3-69D2BF5C9ABA)
+2026-12-27 23:45:17.457 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:com.heajaab.obd2scanner-default  persistentID: B3738D3C-8724-4D68-B7D3-69D2BF5C9ABA
+2026-12-27 23:45:17.457 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-27 23:45:17.458 Df OBD2CarScanner[6700:64e5] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-27 23:45:17.458 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-27 23:45:17.459 A  OBD2CarScanner[6700:64e5] (GameController) Notify ApplicationDidBecomeActive
+2026-12-27 23:45:17.496 Df OBD2CarScanner[6700:64e5] [com.apple.gamecontroller:Session] Connected devices changed (2 added, 0 removed) -> [2] {(
+    <GCController 0x104114700 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x133c8de40 'Generic Keyboard'>
+)}
+2026-12-27 23:45:17.499 Df OBD2CarScanner[6700:64e5] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-27 23:45:17.501 Df OBD2CarScanner[6700:64e5] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCController 0x104114700 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x133c8de40 'Generic Keyboard'>
+)}
+2026-12-27 23:45:17.502 Df OBD2CarScanner[6700:64e5] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCController 0x104114700 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x133c8de40 'Generic Keyboard'>
+)}
+2026-12-27 23:45:17.502 A  OBD2CarScanner[6700:64e5] (GameControllerFoundation) [HID Event System Client] Activate
+2026-12-27 23:45:17.505 Df OBD2CarScanner[6700:64e5] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-27 23:45:17.507 Df OBD2CarScanner[6700:64e5] [com.apple.xpc:connection] [0x133c84000] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-27 23:45:17.510 Df OBD2CarScanner[6700:64e5] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-27 23:45:17.511 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:KeyboardSceneDelegate] forceReloadInputViews
+2026-12-27 23:45:17.511 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:KeyboardSceneDelegate] Reloading input views for key-window scene responder: <(null): 0x0; > force:Y
+2026-12-27 23:45:17.512 Df OBD2CarScanner[6700:64e5] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-27 23:45:17.550 Df OBD2CarScanner[6700:64e5] [com.apple.network:activity] <nw_activity 50:1 [AFB8C9C4-ED42-496A-90B6-F8C05C500DB6] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 1707ms
+2026-12-27 23:45:17.550 Df OBD2CarScanner[6700:64e5] [com.apple.network:activity] <nw_activity 50:2 [B2A49834-8F3C-4BF0-9798-A6E065BA0CBD] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 1707ms
+2026-12-27 23:45:17.550 Df OBD2CarScanner[6700:64e5] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [AFB8C9C4-ED42-496A-90B6-F8C05C500DB6] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-27 23:45:17.550 Df OBD2CarScanner[6700:64e5] [com.apple.network:activity] Unset the global parent activity
+2026-12-27 23:45:17.551 Df OBD2CarScanner[6700:64e5] [com.apple.app_launch_measurement:ApplicationLaunch] alm_release_pageins_recording_assertion: releasing pageins recording assertion
+2026-12-27 23:45:17.587 A  OBD2CarScanner[6700:6507] (RunningBoardServices) didChangeInheritances
+2026-12-27 23:45:17.604 A  OBD2CarScanner[6700:650b] (RunningBoardServices) didChangeInheritances
+2026-12-27 23:45:17.637 Df OBD2CarScanner[6700:64e5] [com.apple.xpc:connection] [0x133c84140] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-27 23:45:17.637 Df OBD2CarScanner[6700:64f4] [com.apple.xpc:connection] [0x133c843c0] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-27 23:45:17.645 Df OBD2CarScanner[6700:650b] (ExternalAccessory) [#ExternalAccessory] -[EAAccessoryManager _checkForConnectedAccessories:backgroundTaskIdentifier:] inBackground 0, identifier 0
+2026-12-27 23:45:17.653 Df OBD2CarScanner[6700:650b] (IAP) IAPAppConnectedAccessories: __eaClientHasCheckedForConnectedAccessories 1 -> 1
+2026-12-27 23:45:17.654 Df OBD2CarScanner[6700:650b] (IAP) IAPAppConnectedAccessories: IAPDHasLaunched 0, IAP2DHasLaunched 0
+2026-12-27 23:45:17.658 Df OBD2CarScanner[6700:650b] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-27 23:45:17.660 Df OBD2CarScanner[6700:650b] [com.apple.xpc:session] [0x133ca61c0] Session created.
+2026-12-27 23:45:17.660 Df OBD2CarScanner[6700:650b] [com.apple.xpc:session] [0x133ca61c0] Session created from connection [0x133c85b80]
+2026-12-27 23:45:17.660 Df OBD2CarScanner[6700:650b] [com.apple.xpc:connection] [0x133c85b80] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-27 23:45:17.660 Df OBD2CarScanner[6700:650b] [com.apple.xpc:session] [0x133ca61c0] Session activated
+2026-12-27 23:45:17.661 A  OBD2CarScanner[6700:650b] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-27 23:45:17.665 A  OBD2CarScanner[6700:650b] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-27 23:45:17.677 A  OBD2CarScanner[6700:650b] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-27 23:45:17.686 A  OBD2CarScanner[6700:650b] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-27 23:45:17.686 A  OBD2CarScanner[6700:650b] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-27 23:45:17.688 A  OBD2CarScanner[6700:650b] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-27 23:45:17.690 A  OBD2CarScanner[6700:650b] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-27 23:45:17.692 A  OBD2CarScanner[6700:650b] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-27 23:45:17.694 A  OBD2CarScanner[6700:650b] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-27 23:45:17.695 Df OBD2CarScanner[6700:64e5] (WebKit) WebContent[6712] Installed launch log hook
+2026-12-27 23:45:17.708 A  OBD2CarScanner[6700:650b] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-27 23:45:17.710 A  OBD2CarScanner[6700:650b] (CoreFoundation) Updating Key-Value Observers Of Preferences
+2026-12-27 23:45:17.716 Df OBD2CarScanner[6700:64e5] [com.apple.xpc:connection] WebContent[6712] [0x104b8cf10] invalidated after the last release of the connection object
+2026-12-27 23:45:17.737 Df OBD2CarScanner[6700:64e5] [com.apple.xpc:connection] [0x133c85680] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-27 23:45:18.040 A  OBD2CarScanner[6700:64f3] (CoreServicesInternal) CFURLCreateBookmarkData
+2026-12-27 23:45:18.162 Df OBD2CarScanner[6700:64e5] [com.apple.xpc:connection] [0x133c85a40] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-27 23:45:18.456 A  OBD2CarScanner[6700:64e5] (libsystem_trace.dylib) Activity for state dumps
+2026-12-27 23:45:18.458 Sd OBD2CarScanner[6700:0] (21AB2359-DEEC-3444-94FE-B7257E43BE34) IOHIDManager State
+{
+    DispatchQueue = 0;
+    RunLoop = 1;
+    createOptions = 0;
+    isOpen = 0;
+    openOptions = 0;
+}
+2026-12-27 23:45:18.464 Df OBD2CarScanner[6700:64e5] [com.apple.xpc:connection] WebContent[6712] [0x104b915e0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-27 23:45:18.546 Df OBD2CarScanner[6700:64e5] [com.apple.xpc:connection] WebContent[6712] [0x104b928e0] activating connection: mach=false listener=true peer=false name=(anonymous)
+2026-12-27 23:45:18.546 Df OBD2CarScanner[6700:64e5] [com.apple.xpc:connection] WebContent[6712] [0x104b928e0] Connection returned listener port: 0x2f03
+2026-12-27 23:45:18.546 Df OBD2CarScanner[6700:64e5] [com.apple.xpc:connection] WebContent[6712] [0x104b92a20] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-27 23:45:18.546 Df OBD2CarScanner[6700:64e5] [com.apple.xpc:connection] WebContent[6712] [0x108104000] activating connection: mach=false listener=false peer=true name=com.apple.xpc.anonymous.0x104b928e0.peer[6712].0x108104000
+2026-12-27 23:45:18.618 Df OBD2CarScanner[6700:64e5] [com.apple.Accessibility:AXSupportCommon] WebContent[6712] Application accessibility enabled: 0, (
+	0   libAccessibility.dylib              0x0000000192a7d6d4 _AXSApplicationAccessibilitySetEnabled + 80
+	1   WebKit                              0x000000018e85517c _ZN6WebKit10WebProcess28platformInitializeWebProcessERNS_28WebProcessCreationParametersE + 2196
+	2   WebKit                              0x000000018ea4ba0c _ZN6WebKit10WebProcess20initializeWebProcessEONS_28WebProcessCreationParametersEON3WTF17CompletionHandlerIFvN7WebCore15ProcessIdentityEEEE + 188
+	3   WebKit                              0x000000018e399bdc _ZN3IPC18handleMessageAsyncIN8Messages10WebProcess20InitializeWebProcessENS_10ConnectionEN6WebKit10WebProcessES6_FvONS5_28WebProcessCreationParametersEON3WTF17CompletionHandlerIFvN7WebCore15ProcessIdentityEEEEEEEvRT0_RNS_7DecoderEPT1_MT2_T3_ + 228
+	4   WebKit                              0x000000018ee1a098 _ZN3IPC10Connection15dispatchMessageEN3WTF9UniqueRefINS_7DecoderEEE + 620
+	5   WebKit                              0x000000018ee357e0 _Z<…>
+2026-12-27 23:45:18.619 Df OBD2CarScanner[6700:64e5] [com.apple.Accessibility:AXSupportCommon] WebContent[6712] Stored App AX setting: 0
+2026-12-27 23:45:18.622 Df OBD2CarScanner[6700:64e5] [com.apple.Accessibility:AXSupportCommon] WebContent[6712] AXS AccessibilityEnabled: (app ax: 0), ax settings: 0, cached: 0
+2026-12-27 23:45:18.626 Df OBD2CarScanner[6700:6507] [com.apple.xpc:connection] [0x133c84140] Re-initialization successful; calling out to event handler with XPC_ERROR_CONNECTION_INTERRUPTED
+2026-12-27 23:45:19.095 A  OBD2CarScanner[6700:650b] (CoreFoundation) Loading Preferences From User Session CFPrefsD
+2026-12-27 23:45:19.095 Df OBD2CarScanner[6700:650b] [com.apple.xpc:connection] [0x133c84640] activating connection: mach=true listener=false peer=false name=com.apple.Safari.SafeBrowsing.Service
+2026-12-27 23:45:19.118 A  OBD2CarScanner[6700:64e5] (AppSSO) canPerformAuthorizationWithURL
+2026-12-27 23:45:19.121 A  OBD2CarScanner[6700:64e5] (AppSSOCore) canPerformAuthorizationWithURL
+2026-12-27 23:45:19.123 Df OBD2CarScanner[6700:64e5] [com.apple.authkit:nto] Fetching native takeover URLs
+2026-12-27 23:45:19.124 Df OBD2CarScanner[6700:64e5] [com.apple.xpc:connection] [0x133c84b40] activating connection: mach=true listener=false peer=false name=com.apple.ak.authorizationservices.xpc
+2026-12-27 23:45:19.140 Df OBD2CarScanner[6700:6507] [com.apple.authkit:nto] URL shouldn't be processed
+2026-12-27 23:45:19.141 Df OBD2CarScanner[6700:6507] [com.apple.AppSSO:SOConfigurationClient] -[SOConfigurationClient init]  on <SOConfigurationClient: 0x10434cb00>
+2026-12-27 23:45:19.141 Df OBD2CarScanner[6700:6507] [com.apple.xpc:connection] [0x133c84c80] activating connection: mach=true listener=false peer=false name=com.apple.AppSSO.service-xpc
+2026-12-27 23:45:19.141 Df OBD2CarScanner[6700:6507] [com.apple.AppSSO:SOServiceConnection] <SOServiceConnection: 0x10434cc00>: new XPC connection
+2026-12-27 23:45:19.141 Df OBD2CarScanner[6700:6507] [com.apple.AppSSO:SOConfigurationClient] -[SOConfigurationClient _reloadConfig]  on <SOConfigurationClient: 0x10434cb00>
+2026-12-27 23:45:19.142 Df OBD2CarScanner[6700:6507] [com.apple.AppSSO:SOClient] -[SOClient configurationWithCompletion:]  on <SOClient: 0x1041c9b70>
+2026-12-27 23:45:19.209 Df OBD2CarScanner[6700:654e] [com.apple.Accessibility:AXCommon] WebContent[6712] Read Per-App on Init: Smart invert = (null)
+2026-12-27 23:45:19.886 Df OBD2CarScanner[6700:6507] [com.apple.AppSSO:SOClient] configurationWithCompletion: success = YES, error = (null)
+2026-12-27 23:45:20.156 A  OBD2CarScanner[6700:64e5] (libsystem_containermanager.dylib) container_system_group_path_for_identifier
+2026-12-27 23:45:20.156 Df OBD2CarScanner[6700:64e5] [com.apple.containermanager:xpc] Requesting container lookup; class = 13, identifier = com.apple.nsurlsessiond, group_identifier = systemgroup.com.apple.nsurlstoragedresources, create = 1, temp = 0, euid = 501, uid = 501
+2026-12-27 23:45:20.156 A  OBD2CarScanner[6700:64e5] (libsystem_containermanager.dylib) container_query_t
+2026-12-27 23:45:20.156 Df OBD2CarScanner[6700:64e5] [com.apple.containermanager:xpc] Query; euid = 501, uid = 501, class = 13, identifier = [com.apple.nsurlsessiond](1), flags = 900000003
+2026-12-27 23:45:20.157 Df OBD2CarScanner[6700:64e5] [com.apple.containermanager:unspecified] _container_query_get_result_at_index: success
+2026-12-27 23:45:20.157 A  OBD2CarScanner[6700:64e5] (libsystem_containermanager.dylib) container_copy_object
+2026-12-27 23:45:20.157 Df OBD2CarScanner[6700:64e5] [com.apple.containermanager:unspecified] container_system_group_path_for_identifier: success
+2026-12-27 23:45:20.227 Df OBD2CarScanner[6700:64f7] [com.apple.Safari.SafeBrowsing:Database] Service did finish database update with protection type 1 and provider 1
+2026-12-27 23:45:20.227 Df OBD2CarScanner[6700:64f7] [com.apple.Safari.SafeBrowsing:Database] Service did finish database update with protection type 1 and provider 1
+2026-12-27 23:45:24.562 Df OBD2CarScanner[6700:654e] [com.apple.CoreAnalytics:client] WebContent[6712] No XPC connection in Simulator
+2026-12-27 23:45:30.187 Df OBD2CarScanner[6700:64e5] [com.apple.xpc:connection] [0x133c86440] activating connection: mach=true listener=false peer=false name=com.apple.server.bluetooth.le.att.xpc
+2026-12-27 23:45:30.187 Df OBD2CarScanner[6700:64e5] [com.apple.xpc:connection] [0x133c86440] failed to do a bootstrap look-up: xpc_error=[3: No such process]
+2026-12-27 23:45:30.187 Df OBD2CarScanner[6700:64e5] [com.apple.xpc:connection] [0x133c86440] invalidated after a failed init
+2026-12-27 23:45:30.189 E  OBD2CarScanner[6700:6507] [com.apple.bluetooth:CoreBluetooth] XPC connection invalid
+2026-12-27 23:45:30.194 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C1 ACDA256D-1831-4557-91E2-29747C121C82 IPv4#50814288:35000 tcp, attribution: developer, context: Default Network Context (private), proc: 044CBB66-C0AC-39A9-BD9B-B6EE4BA99417, delegated upid: 0] start
+2026-12-27 23:45:30.195 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C1 IPv4#50814288:35000 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-27 23:45:30.197 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C1 IPv4#50814288:35000 waiting parent-flow (satisfied (Path is satisfied), interface: lo0)] event: path:satisfied @0.003s, uuid: 35E0FF2E-6F75-481A-AE49-0F641E7D5EAF
+2026-12-27 23:45:30.202 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C1 IPv4#50814288:35000 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:start_connect @0.008s
+2026-12-27 23:45:30.202 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C1] reporting state preparing
+2026-12-27 23:45:30.203 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C2 3C7AABA2-FCC9-40C0-9143-35E81C259A72 IPv4#75f1bc6b:35000 tcp, attribution: developer, context: Default Network Context (private), proc: 044CBB66-C0AC-39A9-BD9B-B6EE4BA99417, delegated upid: 0] start
+2026-12-27 23:45:30.203 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C2 IPv4#75f1bc6b:35000 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-27 23:45:30.203 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C2 IPv4#75f1bc6b:35000 waiting parent-flow (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.000s, uuid: 3EC43750-0F67-451B-B52D-CE17C19DE12E
+2026-12-27 23:45:30.203 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C2 IPv4#75f1bc6b:35000 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_connect @0.000s
+2026-12-27 23:45:30.203 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C2] reporting state preparing
+2026-12-27 23:45:30.204 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C3 07DD4C89-6F65-436D-A129-9B46D0D435F2 IPv4#0c766649:35000 tcp, attribution: developer, context: Default Network Context (private), proc: 044CBB66-C0AC-39A9-BD9B-B6EE4BA99417, delegated upid: 0] start
+2026-12-27 23:45:30.204 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C3 IPv4#0c766649:35000 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-27 23:45:30.204 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C3 IPv4#0c766649:35000 waiting parent-flow (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.000s, uuid: 10C91948-9221-4FCE-A8D1-FD11E4027E61
+2026-12-27 23:45:30.204 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C3 IPv4#0c766649:35000 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_connect @0.000s
+2026-12-27 23:45:30.204 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C3] reporting state preparing
+2026-12-27 23:45:30.206 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C4 33796521-2966-4C9E-81D0-213E88114C22 IPv4#1c0175d1:35000 tcp, attribution: developer, context: Default Network Context (private), proc: 044CBB66-C0AC-39A9-BD9B-B6EE4BA99417, delegated upid: 0] start
+2026-12-27 23:45:30.207 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C4 IPv4#1c0175d1:35000 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-27 23:45:30.207 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C4 IPv4#1c0175d1:35000 waiting parent-flow (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.000s, uuid: 6DD4791D-336D-4269-8E4D-AF5DFAE983E6
+2026-12-27 23:45:30.208 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C4 IPv4#1c0175d1:35000 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_connect @0.001s
+2026-12-27 23:45:30.208 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C4] reporting state preparing
+2026-12-27 23:45:30.209 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C5 82DF178C-1D81-409C-8C16-874C8C86F8D1 IPv4#0c766649:23 tcp, attribution: developer, context: Default Network Context (private), proc: 044CBB66-C0AC-39A9-BD9B-B6EE4BA99417, delegated upid: 0] start
+2026-12-27 23:45:30.210 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C5 IPv4#0c766649:23 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-27 23:45:30.210 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C5 IPv4#0c766649:23 waiting parent-flow (satisfied (Path is satisfied), interface: en0)] event: path:satisfied @0.000s, uuid: 305BFA1C-AF5E-4E8F-A684-637FD63F5263
+2026-12-27 23:45:30.211 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C5 IPv4#0c766649:23 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:start_connect @0.000s
+2026-12-27 23:45:30.211 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C5] reporting state preparing
+2026-12-27 23:45:30.212 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] nw_socket_handle_socket_event [C1:1] Socket received CONNECTED event
+2026-12-27 23:45:30.226 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] nw_flow_connected [C1 IPv4#50814288:35000 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Output protocol connected (socket)
+2026-12-27 23:45:30.235 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] [C1 IPv4#50814288:35000 ready socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:finish_connect @0.041s
+2026-12-27 23:45:30.237 Df OBD2CarScanner[6700:6507] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C1] reporting state ready
+2026-12-27 23:45:30.237 Df OBD2CarScanner[6700:650b] (Foundation) probe 127.0.0.1:35000: connected
+2026-12-27 23:45:30.947 Df OBD2CarScanner[6700:6507] (Foundation) probe 127.0.0.1:35000: got 14 bytes
+2026-12-27 23:45:30.947 Df OBD2CarScanner[6700:650b] [com.apple.network:connection] [C1 ACDA256D-1831-4557-91E2-29747C121C82 IPv4#50814288:35000 tcp, attribution: developer] cancel
+2026-12-27 23:45:30.947 Df OBD2CarScanner[6700:6507] (Foundation) probe 127.0.0.1:35000: ELM327 DEMO
+2026-12-27 23:45:30.948 Df OBD2CarScanner[6700:650b] [com.apple.network:connection] [C1 ACDA256D-1831-4557-91E2-29747C121C82 IPv4#50814288:35000 tcp, attribution: developer] cancelled
+	[C1 35E0FF2E-6F75-481A-AE49-0F641E7D5EAF 127.0.0.1:50428<->IPv4#50814288:35000]
+	Connected Path: satisfied (Path is satisfied), interface: lo0
+	Privacy Stance: Not Eligible
+	Duration: 0.753s, TCP @0.008s took 0.033s
+	bytes in/out: 14/4, packets in/out: 1/1, rtt: 0.001s, retransmitted bytes: 0, out-of-order bytes: 0
+	ecn packets sent/acked/marked/lost: 0/0/0/0
+2026-12-27 23:45:30.948 Df OBD2CarScanner[6700:650b] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C1] reporting state cancelled
+2026-12-27 23:45:32.205 Df OBD2CarScanner[6700:650b] [com.apple.network:connection] [C2 IPv4#75f1bc6b:35000 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:connect_stalled @2.002s
+2026-12-27 23:45:32.206 Df OBD2CarScanner[6700:650b] [com.apple.network:connection] [C3 IPv4#0c766649:35000 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:connect_stalled @2.002s
+2026-12-27 23:45:32.210 Df OBD2CarScanner[6700:650b] [com.apple.network:connection] [C4 IPv4#1c0175d1:35000 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:connect_stalled @2.002s
+2026-12-27 23:45:32.212 Df OBD2CarScanner[6700:650b] [com.apple.network:connection] [C5 IPv4#0c766649:23 in_progress socket-flow (satisfied (Path is satisfied), interface: en0)] event: flow:connect_stalled @2.002s
+(494AEB5F9C8019A4): WebAudio, Playing
+2026-12-27 23:45:38.591 Df OBD2CarScanner[6700:6c98] (Foundation) probe 192.168.0.10:35000: no adapter
+2026-12-27 23:45:38.592 Df OBD2CarScanner[6700:64f8] (Foundation) probe 192.168.0.10:23: no adapter
+2026-12-27 23:45:38.592 Df OBD2CarScanner[6700:6c99] (Foundation) probe 192.168.4.1:35000: no adapter
+2026-12-27 23:45:38.592 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] [C3 07DD4C89-6F65-436D-A129-9B46D0D435F2 IPv4#0c766649:35000 tcp, attribution: developer] cancel
+2026-12-27 23:45:38.592 E  OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_copy_protocol_metadata_internal_block_invoke [C3] Client called nw_connection_copy_protocol_metadata_internal on unconnected nw_connection
+2026-12-27 23:45:38.592 E  OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_copy_protocol_metadata_internal_block_invoke [C3] Client called nw_connection_copy_protocol_metadata_internal on unconnected nw_connection
+2026-12-27 23:45:38.592 E  OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_copy_connected_local_endpoint_block_invoke [C3] Client called nw_connection_copy_connected_local_endpoint on unconnected nw_connection
+2026-12-27 23:45:38.592 Df OBD2CarScanner[6700:64f8] (Foundation) probe 192.168.64.1:35000: no adapter
+2026-12-27 23:45:38.592 E  OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_copy_connected_remote_endpoint_block_invoke [C3] Client called nw_connection_copy_connected_remote_endpoint on unconnected nw_connection
+2026-12-27 23:45:38.592 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] [C3 07DD4C89-6F65-436D-A129-9B46D0D435F2 IPv4#0c766649:35000 tcp, attribution: developer] cancelled
+	[C3 10C91948-9221-4FCE-A8D1-FD11E4027E61 <NULL><-><NULL>]
+	Connected Path: (null)
+	Privacy Stance: Not Eligible
+	Duration: 8.388s, TCP @0.000s took 0.000s
+2026-12-27 23:45:38.594 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C3] reporting state cancelled
+2026-12-27 23:45:38.594 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] [C5 82DF178C-1D81-409C-8C16-874C8C86F8D1 IPv4#0c766649:23 tcp, attribution: developer] cancel
+2026-12-27 23:45:38.594 E  OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_copy_protocol_metadata_internal_block_invoke [C5] Client called nw_connection_copy_protocol_metadata_internal on unconnected nw_connection
+2026-12-27 23:45:38.595 E  OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_copy_protocol_metadata_internal_block_invoke [C5] Client called nw_connection_copy_protocol_metadata_internal on unconnected nw_connection
+2026-12-27 23:45:38.595 E  OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_copy_connected_local_endpoint_block_invoke [C5] Client called nw_connection_copy_connected_local_endpoint on unconnected nw_connection
+2026-12-27 23:45:38.595 E  OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_copy_connected_remote_endpoint_block_invoke [C5] Client called nw_connection_copy_connected_remote_endpoint on unconnected nw_connection
+2026-12-27 23:45:38.595 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] [C5 82DF178C-1D81-409C-8C16-874C8C86F8D1 IPv4#0c766649:23 tcp, attribution: developer] cancelled
+	[C5 305BFA1C-AF5E-4E8F-A684-637FD63F5263 <NULL><-><NULL>]
+	Connected Path: (null)
+	Privacy Stance: Not Eligible
+	Duration: 8.385s, TCP @0.000s took 0.000s
+2026-12-27 23:45:38.595 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C5] reporting state cancelled
+2026-12-27 23:45:38.595 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] [C4 33796521-2966-4C9E-81D0-213E88114C22 IPv4#1c0175d1:35000 tcp, attribution: developer] cancel
+2026-12-27 23:45:38.595 E  OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_copy_protocol_metadata_internal_block_invoke [C4] Client called nw_connection_copy_protocol_metadata_internal on unconnected nw_connection
+2026-12-27 23:45:38.595 E  OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_copy_protocol_metadata_internal_block_invoke [C4] Client called nw_connection_copy_protocol_metadata_internal on unconnected nw_connection
+2026-12-27 23:45:38.595 E  OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_copy_connected_local_endpoint_block_invoke [C4] Client called nw_connection_copy_connected_local_endpoint on unconnected nw_connection
+2026-12-27 23:45:38.595 E  OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_copy_connected_remote_endpoint_block_invoke [C4] Client called nw_connection_copy_connected_remote_endpoint on unconnected nw_connection
+2026-12-27 23:45:38.595 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] [C4 33796521-2966-4C9E-81D0-213E88114C22 IPv4#1c0175d1:35000 tcp, attribution: developer] cancelled
+	[C4 6DD4791D-336D-4269-8E4D-AF5DFAE983E6 <NULL><-><NULL>]
+	Connected Path: (null)
+	Privacy Stance: Not Eligible
+	Duration: 8.388s, TCP @0.001s took 0.000s
+2026-12-27 23:45:38.595 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C4] reporting state cancelled
+2026-12-27 23:45:38.595 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] [C2 3C7AABA2-FCC9-40C0-9143-35E81C259A72 IPv4#75f1bc6b:35000 tcp, attribution: developer] cancel
+2026-12-27 23:45:38.595 E  OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_copy_protocol_metadata_internal_block_invoke [C2] Client called nw_connection_copy_protocol_metadata_internal on unconnected nw_connection
+2026-12-27 23:45:38.595 E  OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_copy_protocol_metadata_internal_block_invoke [C2] Client called nw_connection_copy_protocol_metadata_internal on unconnected nw_connection
+2026-12-27 23:45:38.595 E  OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_copy_connected_local_endpoint_block_invoke [C2] Client called nw_connection_copy_connected_local_endpoint on unconnected nw_connection
+2026-12-27 23:45:38.596 E  OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_copy_connected_remote_endpoint_block_invoke [C2] Client called nw_connection_copy_connected_remote_endpoint on unconnected nw_connection
+2026-12-27 23:45:38.596 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] [C2 3C7AABA2-FCC9-40C0-9143-35E81C259A72 IPv4#75f1bc6b:35000 tcp, attribution: developer] cancelled
+	[C2 3EC43750-0F67-451B-B52D-CE17C19DE12E <NULL><-><NULL>]
+	Connected Path: (null)
+	Privacy Stance: Not Eligible
+	Duration: 8.392s, TCP @0.000s took 0.000s
+2026-12-27 23:45:38.596 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C2] reporting state cancelled
+2026-12-27 23:45:40.298 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] [C6 CF7AB5A8-38C2-45A9-8901-66B1A8CC86CA IPv4#50814288:35000 tcp, attribution: developer, context: Default Network Context (private), proc: 044CBB66-C0AC-39A9-BD9B-B6EE4BA99417, delegated upid: 0] start
+2026-12-27 23:45:40.298 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] [C6 IPv4#50814288:35000 initial parent-flow ((null))] event: path:start @0.000s
+2026-12-27 23:45:40.299 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] [C6 IPv4#50814288:35000 waiting parent-flow (satisfied (Path is satisfied), interface: lo0)] event: path:satisfied @0.000s, uuid: 35E0FF2E-6F75-481A-AE49-0F641E7D5EAF
+2026-12-27 23:45:40.299 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] [C6 IPv4#50814288:35000 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:start_connect @0.000s
+2026-12-27 23:45:40.299 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C6] reporting state preparing
+2026-12-27 23:45:40.300 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_socket_handle_socket_event [C6:1] Socket received CONNECTED event
+2026-12-27 23:45:40.300 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_flow_connected [C6 IPv4#50814288:35000 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] Output protocol connected (socket)
+2026-12-27 23:45:40.300 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] [C6 IPv4#50814288:35000 ready socket-flow (satisfied (Path is satisfied), interface: lo0)] event: flow:finish_connect @0.001s
+2026-12-27 23:45:40.300 Df OBD2CarScanner[6700:6c98] [com.apple.network:connection] nw_connection_report_state_with_handler_on_nw_queue [C6] reporting state ready
+2026-12-27 23:45:46.302 Df OBD2CarScanner[6700:6c99] [com.apple.Safari.SafeBrowsing:Database] Service did finish database update with protection type 1 and provider 1
+2026-12-27 23:45:46.304 Df OBD2CarScanner[6700:6c99] [com.apple.Safari.SafeBrowsing:Database] Service did finish database update with protection type 1 and provider 1
