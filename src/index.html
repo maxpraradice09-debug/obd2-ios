@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<title>OBD2 Car Scanner</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,@@FAVICON@@">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="OBD2 Car Scanner: an OBD2 app for ELM327-compatible Bluetooth adapters such as vLinker FS. Selectable dashboards with needle gauges, live data, engine and module fault codes with Thai explanations, Nissan CVT check, trip meter, 0-100 timer, battery check and HUD. Thai interface, with a demo mode.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OBD2 Scanner">
+<style>
+/*@@FONTS@@*/
+/*@@CSS@@*/
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="mark" aria-hidden="true"></span>
+  <div class="brand"><b>OBD2</b> <span>Car Scanner</span></div>
+  <div class="status" id="status" data-state="off"><i></i><span id="statusText">ยังไม่ได้ต่อ</span></div>
+  <button class="btn small" id="btnOff" hidden>ตัดการต่อ</button>
+</header>
+<div class="alerts" id="alerts" role="alert" hidden></div>
+<div class="update" id="update" role="status" hidden><span id="updateText"></span><button class="btn small" id="btnUpdate">อัปเดต</button></div>
+
+<main>
+<section id="s-dash">
+  <div id="connectView">
+    <img class="splash" src="data:image/webp;base64,@@SPLASH@@" alt="OBD2 Car Scanner" width="480" height="480">
+    <div class="notice" id="notice" role="status" hidden></div>
+    <div class="panel">
+      <button class="btn primary big" id="btnConnect">เชื่อมต่อกล่อง</button>
+      <button class="btn block" id="btnAlt" hidden></button>
+      <button class="btn block" id="btnDemo">ลองโหมดจำลอง (ไม่ต้องมีกล่อง)</button>
+      <button class="btn block" id="btnBtSettings" hidden>เปิดตั้งค่า Bluetooth</button>
+      <button class="btn block" id="btnInstall" hidden>ติดตั้งลงเครื่องนี้</button>
+      <a class="btn block" id="btnApk" hidden>ดาวน์โหลดแอพ Android (APK)</a>
+    </div>
+    <h2>วิธีต่อกับ vLinker FS</h2>
+    <div class="seg" id="seg">
+      <button data-os="ios">iPhone</button><button data-os="android">Android</button><button data-os="pc">คอม</button>
+    </div>
+    <ol class="steps" data-os="ios">
+      <li>สลับกล่องเป็นโหมด <b>BLE+BT</b> (ทำครั้งเดียว)<small>เสียบกล่องในรถ บิดกุญแจ ON เปิดแอพ VgateFwUpdater (QR ข้างกล่อง) แตะวิธีเชื่อมต่อปัจจุบัน เลือก BLE+BT กด Update รอไฟเขียวค้าง ถ้าไม่เจอเมนูนี้ ขอคู่มือที่ support@vgate.com.cn อยากกลับโหมดเดิม กดปุ่มบนกล่องค้าง 5 วินาทีจนไฟติดครบ แล้วถอดเสียบใหม่</small></li>
+      <li>ลงแอพ <b>Bluefy</b> จาก App Store<small>Safari ต่อบลูทูธจากหน้าเว็บไม่ได้</small></li>
+      <li>เปิดหน้านี้ใน Bluefy แล้วกด “เชื่อมต่อกล่อง”<small>ไม่ต้องจับคู่ในตั้งค่า iPhone ถ้าเคยจับคู่ไว้ให้กด “ลืมอุปกรณ์” ก่อน</small></li>
+    </ol>
+    <ol class="steps" data-os="android">
+      <li>เสียบกล่องใต้พวงมาลัย บิดกุญแจ ON</li>
+      <li>กดปุ่มบนกล่อง แล้วจับคู่ <b>vLinker FS…</b> ในตั้งค่า Bluetooth ของมือถือ</li>
+      <li>เปิดหน้านี้ด้วย <b>Chrome</b> รุ่นล่าสุด กด “เชื่อมต่อกล่อง” แล้วเลือกกล่อง</li>
+    </ol>
+    <ol class="steps" data-os="pc">
+      <li>เสียบกล่องในรถ บิดกุญแจ ON</li>
+      <li>กดปุ่มบนกล่อง แล้วจับคู่ <b>vLinker FS…</b> ใน Bluetooth ของคอม</li>
+      <li>เปิดด้วย <b>Chrome</b> หรือ <b>Edge</b> กด “เชื่อมต่อกล่อง” แล้วเลือกพอร์ตของกล่อง</li>
+    </ol>
+    <ol class="steps" data-os="app">
+      <li>เสียบกล่องใต้พวงมาลัย บิดกุญแจ ON</li>
+      <li>กดปุ่มบนกล่อง แล้วกด <b>ค้นหากล่อง</b><small>ถ้าถามสิทธิ์อุปกรณ์ใกล้เคียงหรือตำแหน่ง ให้กดอนุญาต กล่องแบบ WiFi ให้ต่อ WiFi ของกล่องก่อน ถ้ามือถือแจ้งว่าไม่มีเน็ต ให้เลือกใช้ต่อ</small></li>
+      <li>แตะชื่อกล่อง ถ้าขึ้นหน้าต่างจับคู่ให้กดตกลง<small>ครั้งต่อไปกดปุ่มเชื่อมต่อได้เลย</small></li>
+    </ol>
+    <ol class="steps" data-os="iosapp">
+      <li>เสียบกล่องใต้พวงมาลัย บิดกุญแจ ON แล้วกดปุ่มบนกล่อง</li>
+      <li>จับคู่ <b>vLinker FS…</b> ครั้งเดียว ใน ตั้งค่า &gt; Bluetooth ของ iPhone<small>หรือกดปุ่ม “จับคู่กล่องบลูทูธใหม่” ด้านบน กล่องแบบ WiFi ไม่ต้องจับคู่ ให้ต่อ WiFi ของกล่องแทน</small></li>
+      <li>กด <b>ค้นหากล่อง</b> แล้วแตะชื่อกล่อง<small>ถ้าถามเรื่องบลูทูธหรือเครือข่ายในพื้นที่ ให้กดอนุญาต ครั้งต่อไปกดปุ่มเชื่อมต่อได้เลย</small></li>
+    </ol>
+    <button class="link" id="btnCopyHome">ต่อไม่ติด? คัดลอกบันทึกการต่อ</button>
+  </div>
+
+  <div id="dashView" hidden>
+    <div class="notice" id="banner" role="status" hidden><span id="bannerText"></span> <button class="btn small" id="btnRetry">ลองใหม่</button></div>
+    <div class="notice" id="milNote" hidden><span id="milNoteText"></span> <button class="btn small" id="btnMilGo">ดูโค้ด</button></div>
+    <div class="dash-bar">
+      <div class="seg" data-set="dash" aria-label="แบบหน้าปัด"><button data-v="digital">ตัวเลข</button><button data-v="classic">เข็มไมล์</button><button data-v="sport">สปอร์ต</button><button data-v="ring">โมเดิร์น</button></div>
+      <button class="btn small" id="btnFocus" aria-label="ขยายหน้าปัดเต็มจอ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    </div>
+    <div class="panel gauge-panel" hidden><div class="gauges" id="dashGauge"></div></div>
+    <div class="panel hero" id="dashDigital">
+      <div class="spd"><div class="num" id="v-speed">--</div><div class="lab">ความเร็ว · km/h</div></div>
+      <div class="rpm-row"><span class="lab">รอบเครื่อง</span><span class="num" id="v-rpm">--</span><span class="lab">rpm</span></div>
+      <div class="bar"><i id="rpmFill"></i></div>
+    </div>
+    <div class="grid" id="cards"></div>
+    <button class="btn" id="btnFocusOff" hidden>✕ ออกจากเต็มจอ</button>
+  </div>
+</section>
+
+<section id="s-codes" hidden>
+  <div class="panel milbox" id="mil">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M8 7h6v2h2l2 2h1V9h2v10h-2v-2h-1l-3 2H9l-2-3H5v2H3v-7h2v2h2V9h1zM9 4h6M12 4v3"/></svg>
+    <div><b id="milText">ยังไม่ได้สแกน</b><div class="lab" id="milSub">ต่อกล่องแล้วกด “สแกนโค้ดเครื่องยนต์”</div></div>
+  </div>
+  <button class="btn primary big" id="btnScan">สแกนโค้ดเครื่องยนต์</button>
+  <div class="msg" id="codeMsg" role="status" hidden></div>
+  <div id="codeList"></div>
+  <div id="scanExtra"></div>
+  <div class="row" id="scanActions" hidden>
+    <button class="btn" id="btnShare">แชร์รายงาน</button>
+    <button class="btn danger" id="btnClear">ลบโค้ด / ดับไฟ</button>
+  </div>
+  <textarea id="reportBox" rows="8" readonly hidden></textarea>
+
+  <h2>กล่องอื่นในรถ</h2>
+  <div class="panel">
+    <button class="btn block" id="btnModules">สแกน ABS · ถุงลม · หน้าปัด ฯลฯ</button>
+    <p class="hint">ทดลองใช้ · ออกแบบสำหรับ Ford / Mazda ที่เป็นระบบ CAN · อ่านอย่างเดียว ไม่ลบ</p>
+    <div class="msg" id="modMsg" role="status" hidden></div>
+  </div>
+  <div id="modules"></div>
+
+  <h2>ค้นหาโค้ด (ไม่ต้องต่อรถ)</h2>
+  <input type="search" id="q" placeholder="เช่น P0420 หรือ เทอร์โบ" autocomplete="off" enterkeyhint="search">
+  <div id="found"></div>
+
+  <h2>ประวัติการสแกน</h2>
+  <div id="history"></div>
+</section>
+
+<section id="s-live" hidden>
+  <div class="msg" id="liveHint">ต่อกล่องและต่อรถก่อน ค่าทั้งหมดที่รถส่งได้จะขึ้นที่นี่</div>
+  <div id="liveView" hidden>
+    <div class="panel">
+      <div class="graph-head"><b id="gName">แตะค่าด้านล่างเพื่อดูกราฟ</b><span id="gNow" class="num"></span></div>
+      <canvas id="gCanvas" style="height:130px"></canvas>
+      <div class="lab" id="gRange"></div>
+    </div>
+  </div>
+  <div id="recBar" hidden>
+    <div class="row">
+      <button class="btn" id="btnRec">● บันทึกข้อมูล</button>
+      <button class="btn" id="btnCsv" disabled>ดาวน์โหลด CSV</button>
+    </div>
+    <div class="hint" id="recInfo"></div>
+  </div>
+  <ul class="list" id="liveList" hidden></ul>
+</section>
+
+<section id="s-cvt" hidden>
+  <p class="hint">สำหรับ Nissan เกียร์ CVT เช่น Juke · อ่านค่าและโค้ด จะลบโค้ดก็ต่อเมื่อกดยืนยันเอง</p>
+  <button class="btn primary big" id="btnCvt">เช็คเกียร์ CVT</button>
+  <div class="msg" id="cvtMsg" role="status" hidden></div>
+  <p class="hint" id="cvtTip">ต่อกล่องแล้วบิดกุญแจ ON หรือติดเครื่อง จอดรถไว้แล้วกดปุ่ม · ตัวเลขจะอัปเดตสดจนกว่าจะกดหยุด</p>
+  <div id="cvtResult" hidden>
+    <div class="notice" id="cvtDoubt" hidden></div>
+    <div class="panel center">
+      <div class="lab">อุณหภูมิน้ำมันเกียร์</div>
+      <div class="num cvt-temp"><span id="cvtTemp">--</span><small>°C</small></div>
+      <span class="badge" id="cvtZone" hidden></span>
+      <div class="zones" aria-hidden="true"><i></i><i></i><i></i><i></i><b id="cvtMark" hidden></b></div>
+      <div class="verdict" id="cvtAdvice"></div>
+      <div class="lab" id="cvtWhen"></div>
+    </div>
+    <div class="panel" id="cvtWearBox">
+      <div class="block-title"><span>ความเสื่อมของน้ำมันเกียร์</span><span class="badge" id="cvtWearTag"></span></div>
+      <div class="num cvt-wear"><span id="cvtWear">--</span><small id="cvtWearOf"></small></div>
+      <div class="bar"><i id="cvtWearFill"></i></div>
+      <p class="hint">ตัวเลขที่กล่องเกียร์นับสะสมเอง ถึง 210,000 ให้เปลี่ยนน้ำมันเกียร์ · ส่วนใหญ่นับเพิ่มตอนน้ำมันร้อนจัด ค่าน้อยจึงไม่ได้แปลว่าน้ำมันยังใหม่ ให้เปลี่ยนตามระยะในคู่มือด้วย</p>
+    </div>
+    <div class="panel">
+      <div class="block-title"><span>โค้ดในกล่องเกียร์</span><span class="badge" id="cvtCodesTag"></span></div>
+      <p class="hint" id="cvtCodesHint" hidden></p>
+    </div>
+    <div id="cvtCodes"></div>
+    <div class="panel" id="cvtReset">
+      <button class="btn block danger" id="btnCvtClear">ล้างโค้ดกล่องเกียร์</button>
+      <div class="msg" id="cvtClearMsg" role="status" hidden></div>
+      <p class="hint">ลบเฉพาะโค้ดของกล่องเกียร์ · ไม่ได้รีเซ็ตค่าที่กล่องเรียนรู้ หรือตัวนับความเสื่อมน้ำมัน (หลังเปลี่ยนน้ำมันเกียร์ใช้แอพ CVTz50 หรือเครื่อง CONSULT ที่ศูนย์)</p>
+    </div>
+    <div class="grid stats" id="cvtStats"></div>
+    <details class="panel" id="cvtMore"><summary>ค่าละเอียดสำหรับช่าง</summary><dl class="kv" id="cvtDetail"></dl></details>
+    <button class="btn block" id="btnCvtRaw">คัดลอกข้อมูลดิบจากกล่องเกียร์</button>
+    <textarea id="cvtRawBox" rows="8" readonly hidden></textarea>
+    <p class="hint">ตำแหน่งข้อมูลจาก OBDb/Nissan-Juke (CC BY-SA 4.0) · ตารางอุณหภูมิจากคู่มือซ่อม Nissan · ช่วงสีเป็นแนวทางทั่วไป</p>
+  </div>
+</section>
+
+<section id="s-tools" hidden>
+  <div id="toolMenu" class="tiles">
+    <button class="tile" data-tool="trip"><b>ทริป</b><span>ระยะทาง เวลา ค่าน้ำมัน</span></button>
+    <button class="tile" data-tool="accel"><b>จับเวลา 0–100</b><span>วัดอัตราเร่ง</span></button>
+    <button class="tile" data-tool="battery"><b>แบต / ไดชาร์จ</b><span>เช็คไฟรถ</span></button>
+    <button class="tile" data-tool="info"><b>ข้อมูลรถ</b><span>VIN กล่อง ECU เลขไมล์</span></button>
+    <button class="tile" id="btnHud"><b>HUD</b><span>สะท้อนบนกระจกหน้า</span></button>
+    <button class="tile" id="btnFull"><b>เต็มจอ</b><span>วางเป็นจอติดรถ</span></button>
+  </div>
+
+  <div class="tool" id="t-trip" hidden>
+    <button class="back">‹ เครื่องมือ</button>
+    <div class="grid stats" id="tripStats"></div>
+    <p class="hint" id="tripHint"></p>
+    <button class="btn block" id="btnTripReset">เริ่มนับใหม่</button>
+  </div>
+
+  <div class="tool" id="t-accel" hidden>
+    <button class="back">‹ เครื่องมือ</button>
+    <div class="panel center">
+      <div class="num huge" id="acTime">0.0</div><div class="lab">วินาที</div>
+      <div class="verdict" id="acState"></div>
+    </div>
+    <div class="grid stats four" id="acSplits"></div>
+    <button class="btn block" id="btnAccelReset">จับใหม่</button>
+    <p class="hint">ค่าโดยประมาณจากความเร็วที่กล่องรถรายงาน คลาดได้ราวครึ่งวินาที · ทำในสนามหรือที่ปลอดภัยเท่านั้น</p>
+  </div>
+
+  <div class="tool" id="t-battery" hidden>
+    <button class="back">‹ เครื่องมือ</button>
+    <div class="panel center">
+      <div class="num huge" id="batV">--</div><div class="lab">โวลต์ (วัดที่ช่อง OBD)</div>
+      <div class="verdict" id="batText"></div>
+    </div>
+    <div class="panel"><canvas id="batCanvas" style="height:110px"></canvas><div class="lab" id="batRange"></div></div>
+    <p class="hint">วิธีเช็ค: 1) ดับเครื่องทิ้งไว้สักพัก บิด ON แล้วอ่านค่าแบต 2) สตาร์ทแล้วอ่านค่าไดชาร์จ · รถที่มีระบบชาร์จอัจฉริยะ ค่าตอนเครื่องติดจะขึ้นลงได้</p>
+  </div>
+
+  <div class="tool" id="t-info" hidden>
+    <button class="back">‹ เครื่องมือ</button>
+    <button class="btn primary big" id="btnInfo">อ่านข้อมูลรถ</button>
+    <div class="msg" id="infoMsg" hidden></div>
+    <dl class="kv panel" id="infoList" hidden></dl>
+  </div>
+</section>
+
+<section id="s-settings" hidden>
+  <h2>หน้าตา</h2>
+  <div class="panel">
+    <div class="field stack"><span>แบบหน้าปัด</span><div class="seg" data-set="dash"><button data-v="digital">ตัวเลข</button><button data-v="classic">เข็มไมล์</button><button data-v="sport">สปอร์ต</button><button data-v="ring">โมเดิร์น</button></div></div>
+    <div class="field"><span>ธีม</span><div class="seg" data-set="theme"><button data-v="light">สว่าง</button><button data-v="dark">มืด</button><button data-v="auto">ตามเครื่อง</button></div></div>
+    <div class="field"><span>หน่วยบูสต์</span><div class="seg" data-set="boost"><button data-v="psi">psi</button><button data-v="bar">bar</button><button data-v="kPa">kPa</button></div></div>
+  </div>
+  <h2>แจ้งเตือน</h2>
+  <div class="panel">
+    <label class="field"><span>เปิดแจ้งเตือน</span><input type="checkbox" data-set="alerts"></label>
+    <label class="field"><span>เสียงเตือน</span><input type="checkbox" data-set="sound"></label>
+    <label class="field"><span>น้ำหล่อเย็นร้อนตั้งแต่ (°C)</span><input type="number" data-set="coolantMax" inputmode="numeric"></label>
+    <label class="field"><span>ไฟชาร์จต่ำกว่า (V)</span><input type="number" data-set="voltMin" step="0.1" inputmode="decimal"></label>
+    <label class="field"><span>ความเร็วเกิน km/h (0 = ปิด)</span><input type="number" data-set="speedMax" inputmode="numeric"></label>
+  </div>
+  <h2>น้ำมัน</h2>
+  <div class="panel">
+    <label class="field"><span>ราคาน้ำมัน (บาท/ลิตร)</span><input type="number" data-set="price" step="0.01" inputmode="decimal" placeholder="—"></label>
+    <div class="field"><span>เชื้อเพลิง</span><div class="seg" data-set="fuel"><button data-v="auto">อัตโนมัติ</button><button data-v="petrol">เบนซิน</button><button data-v="diesel">ดีเซล</button></div></div>
+  </div>
+  <h2>การเชื่อมต่อ</h2>
+  <div class="panel">
+    <label class="field"><span>หลุดแล้วต่อใหม่เอง</span><input type="checkbox" data-set="reconnect"></label>
+    <details id="logBox"><summary>บันทึกการต่อ (ไว้ส่งให้คนแก้แอพ)</summary><button class="btn block" id="btnCopy">คัดลอกบันทึก</button><pre id="logView"></pre></details>
+  </div>
+  <h2>เวอร์ชัน</h2>
+  <div class="panel">
+    <div class="about"><span class="mark" aria-hidden="true"></span><div><b>OBD2 Car Scanner</b><div class="lab">เวอร์ชัน <span id="appVersion"></span></div></div></div>
+    <label class="field stack" id="updateUrlField" hidden><span>ที่อยู่เว็บสำหรับอัปเดต</span><input type="url" data-set="updateUrl" placeholder="https://เว็บของคุณ/obd/" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <button class="btn block" id="btnCheckUpdate">ตรวจหาอัปเดต</button>
+    <div class="msg" id="updateMsg" role="status" hidden></div>
+  </div>
+  <p class="hint">ชื่อและสาเหตุโค้ดภาษาอังกฤษจาก OBDex (CC0) · คำแปลไทยและระดับความเร่งด่วนเป็นแนวทางทั่วไป ใช้ประกอบการตรวจของช่าง</p>
+</section>
+</main>
+
+<nav id="tabs">
+  <button data-tab="dash" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5.6 18.4a9 9 0 1 1 12.8 0"/><path d="M12 13l4-4"/></svg>หน้าปัด</button>
+  <button data-tab="codes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM8.5 13.5l2.5 2.5 4.5-5"/></svg>เช็คโค้ด</button>
+  <button data-tab="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-7 5 14 2.5-7h4"/></svg>ข้อมูลสด</button>
+  <button data-tab="cvt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M12 7v10M19 7v5H5"/><circle cx="5" cy="5" r="1.7"/><circle cx="12" cy="5" r="1.7"/><circle cx="19" cy="5" r="1.7"/><circle cx="5" cy="19" r="1.7"/><circle cx="12" cy="19" r="1.7"/></svg>เกียร์</button>
+  <button data-tab="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>เครื่องมือ</button>
+  <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>ตั้งค่า</button>
+</nav>
+
+<div class="hud" id="hud" hidden>
+  <div class="hud-view">
+    <div class="hud-speed num" id="hudSpeed">--</div>
+    <div class="hud-unit">km/h</div>
+    <div class="hud-row"><span><b id="hudRpm">--</b> rpm</span><span><b id="hudTemp">--</b> °C</span></div>
+    <div class="hud-alert" id="hudAlert"></div>
+  </div>
+  <div class="hud-btns"><button id="hudMirror">กลับด้านกระจก</button><button id="hudClose">ปิด HUD</button></div>
+</div>
+
+<div class="modal" id="picker" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+    <h3 id="pTitle">ค้นหากล่อง OBD</h3>
+    <div class="searching" id="pState" role="status"><i></i><span id="pStateText"></span></div>
+    <div id="pickList"></div>
+    <div id="pHints"></div>
+    <button class="link" id="pManualBtn">ใส่ IP กล่อง WiFi เอง</button>
+    <div class="manual" id="pManual" hidden>
+      <input type="text" id="pIp" inputmode="decimal" autocomplete="off" aria-label="IP และพอร์ตของกล่อง WiFi">
+      <button class="btn" id="pIpGo">เชื่อมต่อ</button>
+    </div>
+    <div class="row"><button class="btn" id="pNo">ยกเลิก</button><button class="btn primary" id="pAgain">ค้นหาอีกครั้ง</button></div>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <h3 id="mTitle"></h3>
+    <p id="mBody"></p>
+    <div class="row"><button class="btn" id="mNo">ยกเลิก</button><button class="btn primary" id="mYes">ตกลง</button></div>
+  </div>
+</div>
+
+<script type="application/octet-stream" id="codesDb">@@DB@@</script>
+<script id="core">/*@@CORE@@*/</script>
+<script id="ui">/*@@UI@@*/</script>
+</body>
+</html>

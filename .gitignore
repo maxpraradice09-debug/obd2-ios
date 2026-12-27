@@ -1,0 +1,5 @@
+ios/build/
+ios/out/
+logs/
+results/
+.DS_Store

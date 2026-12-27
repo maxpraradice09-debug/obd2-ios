@@ -1,0 +1,42 @@
+# Copied to .github/workflows/ios.yml in the repository.
+name: iPhone app
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ios
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash      # with pipefail, so that "| tee" does not hide a failure
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the .ipa
+        run: |
+          mkdir -p logs
+          bash ios/build.sh 2>&1 | tee logs/build.log
+      - name: Try it in the iPhone simulator
+        run: bash ios/test/simulator.sh 2>&1 | tee logs/test.log
+      - name: Put the .ipa on the Releases page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create iphone --title "OBD2 Car Scanner (iPhone)" --notes "ลงด้วย Sideloadly ดูวิธีใน README" ios/out/*.ipa \
+            || gh release upload iphone ios/out/*.ipa --clobber
+      - name: Keep logs and screenshots on the results branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash ios/save_results.sh
